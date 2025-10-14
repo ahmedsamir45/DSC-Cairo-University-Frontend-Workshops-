@@ -15,28 +15,22 @@ Participants will:
 - Use modern design principles and Bootstrap components  
 - Work on real-world projects and collaborate with peers  
 
-## 🗓 Workshop Schedule
+## Roadmap
 
-| Date   | Topic |
-|--------|-------|
-| 28/07  | HTML Fundamentals and Structure |
-| 30/07  | HTML Content and Forms |
-| 04/08  | CSS Fundamentals and Styling |
-| 06/08  | CSS Layout and Positioning |
-| 11/08  | CSS Layout and Positioning |
-| 13/08  | Practice |
-| 18/08  | Animation |
-| 20/08  | Responsive Design and Advanced CSS |
-| 25/08  | Bootstrap |
-| 27/08  | JavaScript Fundamentals |
-| 01/09  | ES6+ & Array Methods |
-| 03/09  | DOM Manipulation & Events |
-| 08/09  | DOM Manipulation & Events |
-| 10/09  | Practice |
-| 15/09  | Asynchronous JavaScript & APIs |
-| 22/09  | Practice |
-| 23/09  | Code Organization & Final Project |
-| 24/09  | Code Organization & Final Project |
+- HTML Fundamentals and Structure  
+- HTML Content and Forms  
+- CSS Fundamentals and Styling  
+- CSS Layout and Positioning  
+- Practice  
+- Animation  
+- Responsive Design and Advanced CSS  
+- Bootstrap  
+- JavaScript Fundamentals  
+- ES6+ & Array Methods  
+- DOM Manipulation & Events  
+- Asynchronous JavaScript & APIs  
+- Code Organization & Final Project
+
 
 ## 🎯 Goals
 - Offer beginner-friendly training in frontend development  
@@ -59,3 +53,5 @@ Participants will:
 
 
 > **Note for Students:** This repository contains all the workshop materials, exercises, and resources. Don’t miss it — **star the repo** so you can easily find it later!
+
+[Follow me](https://ahmedsamir45.github.io/ahsamir-links/)
