@@ -1,0 +1,78 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    padding: auto 10%;
+}
+.p-4{
+    padding: 3%;
+}
+
+.title{
+    margin: 10px auto;
+    width: fit-content;
+}
+.title h2{
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    text-align: center;
+}
+.title hr{
+    width: 100px;
+    margin: 10px auto;
+    background-color: orange;
+    height: 1px;
+    border: none;
+}
+.users p{
+    color: rgb(137, 138, 137);
+}
+
+.arrow-down{
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid  rgb(186, 186, 186);
+    position: absolute;
+    left: 10px;
+    bottom: -10px;
+}
+.cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,300px));
+  
+  justify-content: center;
+  gap:40px;
+
+}
+.cards .card .top p{
+    padding: 10px;
+    color: grey;
+    background-color: rgb(186, 186, 186);
+    
+}
+.card{
+    width: 300px;
+    
+}
+.bottom {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+}
+.bottom img{
+    width: 15%;
+    
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+
+}
+.top{
+    position: relative;
+}

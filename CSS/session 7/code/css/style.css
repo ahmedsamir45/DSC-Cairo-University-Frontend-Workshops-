@@ -64,22 +64,21 @@
     }
 }
 
-/* .item{
+.item2{
     background-color: aqua;
     width: fit-content;
     padding: 10px;
     margin-left: 10px;
     animation-name: movement;
     animation-duration: 1s;
-    transition: all 0.2s;
-     animation-timing-function:linear;
+    animation-iteration-count: 1;
     animation-play-state:running;
-     animation: slideIn 2s ease-in-out 1s 3 alternate forwards running;
 
-} */
+
+}
 @keyframes movement {
     0%{
-        width: fit-content;
+        width:0%;
     }
     100%{
         width: 100%;

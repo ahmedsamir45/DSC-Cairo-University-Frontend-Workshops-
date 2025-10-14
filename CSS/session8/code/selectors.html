@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Selectors Example</title>
+    <style>
+      /* Universal selector */
+      * {
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        padding: 20px;
+      }
+
+      /* Descendant selector */
+      div p {
+        color: gray;
+      }
+
+      /* Child selector */
+      div > p {
+        font-weight: bold;
+      }
+
+      /* Adjacent sibling */
+      h2 + p {
+        color: green;
+      }
+
+      /* General sibling */
+      h2 ~ p {
+        color: orange;
+      }
+
+      /* Attribute selectors */
+      a[target="_blank"] {
+        color: blue;
+      }
+      input[type="text"] {
+        border: 2px solid purple;
+      }
+      input[placeholder^="Enter"] {
+        background: #f0f0f0;
+      }
+
+      /* Pseudo-classes */
+      a:hover {
+        text-decoration: underline;
+      }
+      ul li:nth-child(odd) {
+        background: #eee;
+      }
+      ul li:nth-child(even) {
+        background: #ddd;
+      }
+      p:not(.special) {
+        font-style: italic;
+      }
+
+      /* Pseudo-elements */
+      h1::before {
+        content: "test ";
+      }
+      h1::after {
+        content: " true";
+      }
+      p::first-letter {
+        font-size: 150%;
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CSS Selectors Demo</h1>
+
+    <div>
+      <p>Paragraph inside div (child)</p>
+      <span><p>Paragraph inside span inside div (descendant only)</p></span>
+    </div>
+
+    <h2>Heading 2</h2>
+    <p>Paragraph right after H2 (adjacent sibling → green)</p>
+    <p>Another paragraph after H2 (general sibling → orange)</p>
+
+    <a href="#">Normal Link</a> |
+    <a href="https://example.com" target="_blank">Opens in new tab</a>
+
+    <form>
+      <input type="text" placeholder="Enter your name" /><br /><br />
+      <input type="password" placeholder="Password" />
+    </form>
+
+    <p class="special">This is a special paragraph (not italic)</p>
+    <p>This is a normal paragraph (italic)</p>
+
+    <ul>
+      <li>List item 1 (odd)</li>
+      <li>List item 2 (even)</li>
+      <li>List item 3 (odd)</li>
+      <li>List item 4 (even)</li>
+    </ul>
+  </body>
+</html>

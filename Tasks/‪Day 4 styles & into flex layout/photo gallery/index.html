@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="header">
+      <h1>css flexbox photo gallery</h1>
+    </header>
+    <div class="gallery">
+        <img src="images/1.jpg" >
+        <img src="images/2.jpg"  >
+        <img src="images/3.jpg"  >
+        <img src="images/4.jpg" >
+        <img src="images/5.jpg"  >
+        <img src="images/6.jpg"  >
+        <img src="images/7.jpg"  >
+        <img src="images/8.jpg" >
+        <img src="images/9.jpg"  >
+    </div>
+ <script>
+// Image Caption Service Integration
+// Add this script to your website for automatic image captioning
+
+(function () {
+  const API_KEY = '9f0f4bc3859e4a4c980beb08460f0db1'; // Replace with your actual API key
+  const API_URL = 'http://127.0.0.1:8000/api/caption/';
+
+  // Function to add captions to images
+  async function addCaptionToImage(img) {
+    try {
+      if (!img.src) return;
+
+      // Convert image to blob
+      const response = await fetch(img.src, { mode: 'cors' });
+      const blob = await response.blob();
+
+      // Create form data
+      const formData = new FormData();
+      formData.append('image', blob, 'image.jpg');
+
+      // Make API request with API key (do not set Content-Type manually!)
+      const captionResponse = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'X-API-KEY': API_KEY
+        },
+        body: formData
+      });
+
+      if (captionResponse.ok) {
+        const data = await captionResponse.json();
+        const caption = data.caption;
+
+        // Set image attributes
+        img.alt = caption;
+        img.title = caption;
+
+        // Add accessibility icon
+        addAccessibilityIcon(img, caption);
+
+        console.log('Caption added:', caption);
+      } else {
+        console.error('Captioning API error:', captionResponse.statusText);
+      }
+    } catch (error) {
+      console.error('Error adding caption:', error);
+    }
+  }
+
+  // Function to add accessibility icon
+  function addAccessibilityIcon(img, caption) {
+    // Remove existing icon if any
+    const existingIcon = img.parentNode.querySelector('.caption-icon');
+    if (existingIcon) existingIcon.remove();
+
+    // Create icon
+    const icon = document.createElement('div');
+    icon.className = 'caption-icon';
+    icon.innerHTML = '🔊';
+    icon.style.cssText = `
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      z-index: 1000;
+    `;
+
+    // Add speech event
+    icon.addEventListener('click', () => {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(caption);
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Caption: ' + caption);
+      }
+    });
+
+    // Ensure image container is positioned relatively
+    const parent = img.parentNode;
+    if (getComputedStyle(parent).position === 'static') {
+      parent.style.position = 'relative';
+    }
+
+    parent.appendChild(icon);
+  }
+
+  // Process all images
+  function processImages() {
+    const images = document.querySelectorAll('img:not([data-caption-processed])');
+    images.forEach((img) => {
+      img.setAttribute('data-caption-processed', 'true');
+
+      if (img.complete) {
+        addCaptionToImage(img);
+      } else {
+        img.onload = () => addCaptionToImage(img);
+      }
+    });
+  }
+
+  // Initial processing
+  document.addEventListener('DOMContentLoaded', processImages);
+
+  // Watch for dynamically added images
+  const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      if (mutation.type === 'childList') {
+        processImages();
+      }
+    });
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
+
+
+
+</body>
+</html>
